@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Script Robot</title>
+<style>
+body {
+  background: #080d1a;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+.container {
+  background: #121d33;
+  padding: 22px;
+  border-radius: 18px;
+}
+h1 { color: #00d9ff; }
+textarea {
+  width: 95%;
+  height: 130px;
+  background: #080d1a;
+  color: #00ff9d;
+  border: 1px solid #00d9ff;
+  border-radius: 10px;
+}
+button {
+  background: #00bce5;
+  color: white;
+  border: none;
+  padding: 13px;
+  border-radius: 9px;
+  margin: 8px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🤖 SCRIPT ROBOT</h1>
+<p>Seu assistente de criação de scripts!</p>
+<textarea id="codigo" placeholder="Seu código aparecerá aqui..."></textarea>
+<br>
+<button onclick="gerar()">Gerar código</button>
+<button onclick="copiar()">Copiar código</button>
+<p id="status">Sistema pronto!</p>
+</div>
+<script>
+function gerar() {
+document.getElementById("codigo").value =
+"// Código JavaScript\nconsole.log('Olá! Script Robot está funcionando!');";
+document.getElementById("status").innerText =
+"Código gerado com sucesso!";
+}
+function copiar() {
+const campo = document.getElementById("codigo");
+campo.select();
+document.execCommand("copy");
+document.getElementById("status").innerText = "Código copiado!";
+}
+</script>
+</body>
+</html>
